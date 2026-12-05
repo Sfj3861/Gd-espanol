@@ -1,16 +1,19 @@
 {
   "geode": "v6.1.0",
-  "gd": {
-    "win": "2.2091",
-    "android": "2.2091"
-  },
+  "gd": { "win": "2.2091", "android": "2.2091" },
   "id": "sfj3861.gd-espanol",
   "name": "Geometry Dash Español",
-  "version": "v0.1.0",
+  "version": "v0.2.0",
   "developer": "Sfj3861",
-  "description": "Traducción configurable de Geometry Dash al español de España.",
+  "description": "Motor de traducción configurable al español de España para Geometry Dash.",
   "repository": "https://github.com/Sfj3861/Gd-espanol",
   "tags": ["interface", "utility"],
+  "resources": {
+    "files": [
+      "resources/translations/es-ES.json",
+      "resources/translations/levels.json"
+    ]
+  },
   "settings": {
     "ui-title": { "type": "title", "name": "Geometry Dash" },
     "translate-main-menu": { "type": "bool", "name": "Menú principal y botones", "default": true },
