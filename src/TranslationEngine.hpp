@@ -19,6 +19,7 @@ public:
     bool isEnabled(Category category) const;
     std::string translateKey(std::string_view key, Category category) const;
     std::string translateText(std::string_view original, Category category) const;
+    std::string translateUI(std::string_view original) const;
     std::string translateLevel(std::string_view originalName, Category category) const;
     bool isLoaded() const { return m_loaded; }
 
