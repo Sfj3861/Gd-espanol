@@ -1,4 +1,5 @@
 #include <Geode/Geode.hpp>
+#include <Geode/modify/LevelPage.hpp>
 #include <Geode/modify/LevelCell.hpp>
 #include <Geode/modify/CCLabelBMFont.hpp>
 #include "TranslationEngine.hpp"
@@ -27,8 +28,27 @@ void translateKnownLevelLabels(CCNode* node) {
 }
 }
 
-// LevelCell recibe el nivel concreto. Solo se modifican etiquetas cuyo texto
-// coincide exactamente con una entrada del catálogo oficial o conocido.
+// Los niveles oficiales usan LevelPage y exponen directamente su etiqueta
+// de nombre. El hook consulta exclusivamente el catálogo oficial.
+class $modify(GDES_OfficialLevelNameTranslation, LevelPage) {
+    bool init(GJGameLevel* level) {
+        if (!LevelPage::init(level)) return false;
+
+        if (m_nameLabel) {
+            auto source = m_nameLabel->getString();
+            if (source) {
+                auto translated = gdes::TranslationEngine::get().translateLevel(
+                    source, gdes::Category::OfficialLevels
+                );
+                if (translated != source) m_nameLabel->setString(translated.c_str());
+            }
+        }
+        return true;
+    }
+};
+
+// LevelCell se usa en listas de niveles. Solo se modifican etiquetas cuyo texto
+// coincide exactamente con una entrada oficial o conocida del catálogo.
 class $modify(GDES_LevelNameTranslation, LevelCell) {
     void loadFromLevel(GJGameLevel* level) {
         LevelCell::loadFromLevel(level);
