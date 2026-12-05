@@ -2,7 +2,7 @@
 
 Mod de Geode para ofrecer una localización configurable al español (España).
 
-> **Estado: v0.4.0 — integración contextual inicial.** El motor carga los catálogos, traduce las etiquetas de tres capas concretas y conecta el catálogo de niveles con las celdas de la lista.
+> **Estado: v0.4.0 — integración contextual inicial.** El motor carga los catálogos, traduce las etiquetas de tres capas concretas y conecta los nombres de niveles oficiales y de comunidad.
 
 ## Integración contextual de interfaz
 
@@ -15,15 +15,16 @@ Mod de Geode para ofrecer una localización configurable al español (España).
 
 ## Nombres de niveles
 
-- `LevelCell::loadFromLevel` conecta las celdas de niveles con el catálogo `resources/translations/levels.json`.
-- Se traduce una etiqueta únicamente si coincide exactamente con un nivel oficial o conocido del catálogo.
-- Los nombres de creadores y otros textos de la celda se conservan.
+- `LevelPage::init`: traduce la etiqueta de nombre de las páginas de niveles oficiales usando exclusivamente el ajuste **Niveles oficiales**.
+- `LevelCell::loadFromLevel`: conecta las celdas de las listas con el catálogo de niveles oficiales y conocidos.
+- Se traduce una etiqueta únicamente si coincide exactamente con un nombre del catálogo.
+- Los nombres de creadores y otros textos de las celdas se conservan.
 - Los ajustes **Niveles oficiales** y **Niveles conocidos de la comunidad** se comprueban por separado.
 - El catálogo actual contiene los 22 niveles oficiales principales y cinco niveles conocidos de la comunidad. No es una traducción automática de todos los niveles publicados.
 
 ## Spritesheets y fuentes
 
-Para los nombres de nivel que se muestran como etiquetas `CCLabelBMFont`, no hace falta editar el spritesheet: el nombre es texto renderizado por el juego y se sustituye desde el hook de `LevelCell`. Solo necesitaremos editar recursos gráficos si encontramos palabras que estén dibujadas directamente dentro de una imagen. Comfortaa sigue pendiente de integración.
+Para los nombres de nivel que se muestran como etiquetas `CCLabelBMFont`, no hace falta editar el spritesheet: el nombre es texto renderizado por el juego y se sustituye desde los hooks de `LevelPage` y `LevelCell`. Solo necesitaremos editar recursos gráficos si encontramos palabras que estén dibujadas directamente dentro de una imagen. Comfortaa sigue pendiente de integración.
 
 ## API C++
 
@@ -53,6 +54,7 @@ Se necesita Geode CLI y el SDK correspondiente. Para Android también se requier
 - [x] Hook contextual del menú principal.
 - [x] Hook contextual de ajustes.
 - [x] Hook contextual del editor.
+- [x] Hook de nombres oficiales en `LevelPage::init`.
 - [x] Hook de nombres conocidos en `LevelCell::loadFromLevel`.
 - [x] Eliminado el hook global que mezclaba categorías.
 - [ ] Hooks para logros, mensajes y pantallas adicionales.
