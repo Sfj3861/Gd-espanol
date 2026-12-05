@@ -21,6 +21,7 @@ public:
     std::string translateText(std::string_view original, Category category) const;
     std::string translateUI(std::string_view original) const;
     std::string translateLevel(std::string_view originalName, Category category) const;
+    std::string translateAnyLevel(std::string_view originalName) const;
     bool isLoaded() const { return m_loaded; }
 
 private:
