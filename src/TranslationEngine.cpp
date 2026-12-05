@@ -135,21 +135,14 @@ std::string TranslationEngine::translateText(std::string_view original, Category
     return found == m_bySource.end() ? std::string(original) : found->second;
 }
 
+// Conservado para llamadas de compatibilidad; las pantallas usan ahora
+// translateText con una categoría concreta desde sus propios hooks.
 std::string TranslationEngine::translateUI(std::string_view original) const {
-    // Las etiquetas de Cocos2d no incluyen información fiable sobre la pantalla
-    // que las creó. Por eso solo se traducen coincidencias exactas del catálogo,
-    // respetando que al menos una categoría de interfaz compatible esté activa.
     constexpr Category categories[] = {
-        Category::MainMenu,
-        Category::Settings,
-        Category::Editor,
-        Category::Achievements,
-        Category::Messages,
-        Category::GeodeMenu,
-        Category::GeodeMods,
-        Category::ObjectNames
+        Category::MainMenu, Category::Settings, Category::Editor,
+        Category::Achievements, Category::Messages, Category::GeodeMenu,
+        Category::GeodeMods, Category::ObjectNames
     };
-
     for (auto category : categories) {
         auto translated = translateText(original, category);
         if (translated != original) return translated;
@@ -164,5 +157,11 @@ std::string TranslationEngine::translateLevel(std::string_view originalName, Cat
     if (!catalog) return std::string(originalName);
     auto found = catalog->find(normalize(originalName));
     return found == catalog->end() ? std::string(originalName) : found->second;
+}
+
+std::string TranslationEngine::translateAnyLevel(std::string_view originalName) const {
+    auto official = translateLevel(originalName, Category::OfficialLevels);
+    if (official != originalName) return official;
+    return translateLevel(originalName, Category::FamousLevels);
 }
 } // namespace gdes
