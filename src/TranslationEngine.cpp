@@ -135,6 +135,28 @@ std::string TranslationEngine::translateText(std::string_view original, Category
     return found == m_bySource.end() ? std::string(original) : found->second;
 }
 
+std::string TranslationEngine::translateUI(std::string_view original) const {
+    // Las etiquetas de Cocos2d no incluyen información fiable sobre la pantalla
+    // que las creó. Por eso solo se traducen coincidencias exactas del catálogo,
+    // respetando que al menos una categoría de interfaz compatible esté activa.
+    constexpr Category categories[] = {
+        Category::MainMenu,
+        Category::Settings,
+        Category::Editor,
+        Category::Achievements,
+        Category::Messages,
+        Category::GeodeMenu,
+        Category::GeodeMods,
+        Category::ObjectNames
+    };
+
+    for (auto category : categories) {
+        auto translated = translateText(original, category);
+        if (translated != original) return translated;
+    }
+    return std::string(original);
+}
+
 std::string TranslationEngine::translateLevel(std::string_view originalName, Category category) const {
     if (!m_loaded || !isEnabled(category)) return std::string(originalName);
     auto catalog = category == Category::OfficialLevels ? &m_officialLevels :
