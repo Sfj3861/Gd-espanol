@@ -1,0 +1,95 @@
+{
+  "geode": "6.1.0",
+  "gd": {
+    "win": "2.2091",
+    "android": "2.2091"
+  },
+  "id": "sfj3861.gd-espanol",
+  "name": "Geometry Dash Español",
+  "version": "v0.1.0",
+  "developer": "Sfj3861",
+  "description": "Traducción configurable de Geometry Dash al español de España.",
+  "repository": "https://github.com/Sfj3861/Gd-espanol",
+  "tags": [
+    "interface",
+    "utility"
+  ],
+  "settings": {
+    "ui-title": {
+      "type": "title",
+      "name": "Geometry Dash"
+    },
+    "translate-main-menu": {
+      "type": "bool",
+      "name": "Menú principal y botones",
+      "default": true
+    },
+    "translate-settings": {
+      "type": "bool",
+      "name": "Ajustes",
+      "default": true
+    },
+    "translate-editor": {
+      "type": "bool",
+      "name": "Editor de niveles",
+      "default": true
+    },
+    "translate-achievements": {
+      "type": "bool",
+      "name": "Logros y estadísticas",
+      "default": true
+    },
+    "translate-messages": {
+      "type": "bool",
+      "name": "Mensajes y notificaciones",
+      "default": true
+    },
+    "geode-title": {
+      "type": "title",
+      "name": "Geode"
+    },
+    "translate-geode-menu": {
+      "type": "bool",
+      "name": "Menú de Geode",
+      "default": true
+    },
+    "translate-geode-mods": {
+      "type": "bool",
+      "name": "Gestor de mods y ajustes de mods",
+      "default": true
+    },
+    "levels-title": {
+      "type": "title",
+      "name": "Niveles"
+    },
+    "translate-official-levels": {
+      "type": "bool",
+      "name": "Niveles oficiales",
+      "default": true
+    },
+    "translate-famous-levels": {
+      "type": "bool",
+      "name": "Niveles conocidos de la comunidad",
+      "default": true
+    },
+    "translate-community-levels": {
+      "type": "bool",
+      "name": "Otros niveles de la comunidad",
+      "default": false
+    },
+    "appearance-title": {
+      "type": "title",
+      "name": "Apariencia"
+    },
+    "use-comfortaa": {
+      "type": "bool",
+      "name": "Usar Comfortaa en los textos traducidos",
+      "default": true
+    },
+    "translate-object-names": {
+      "type": "bool",
+      "name": "Traducir nombres de objetos del editor",
+      "default": false
+    }
+  }
+}
