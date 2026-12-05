@@ -1,0 +1,10 @@
+build/
+build-*/
+cmake-build-*/
+.cache/
+.vscode/
+.idea/
+*.geode
+*.dll
+*.so
+*.dylib
