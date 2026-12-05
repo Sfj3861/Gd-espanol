@@ -1,0 +1,35 @@
+{
+  "locale": "es-ES",
+  "official": [
+    { "key": "stereo_madness", "original": "Stereo Madness", "translated": "Locura estéreo" },
+    { "key": "back_on_track", "original": "Back on Track", "translated": "De vuelta a la pista" },
+    { "key": "polargeist", "original": "Polargeist", "translated": "Poltergeist" },
+    { "key": "dry_out", "original": "Dry Out", "translated": "Secarse" },
+    { "key": "base_after_base", "original": "Base After Base", "translated": "Base tras base" },
+    { "key": "cant_let_go", "original": "Can't Let Go", "translated": "No puedo soltarlo" },
+    { "key": "jumper", "original": "Jumper", "translated": "Saltador" },
+    { "key": "time_machine", "original": "Time Machine", "translated": "Máquina del tiempo" },
+    { "key": "cycles", "original": "Cycles", "translated": "Ciclos" },
+    { "key": "xstep", "original": "xStep", "translated": "xStep" },
+    { "key": "clutterfunk", "original": "Clutterfunk", "translated": "Clutterfunk" },
+    { "key": "theory_of_everything", "original": "Theory of Everything", "translated": "La teoría del todo" },
+    { "key": "electroman_adventures", "original": "Electroman Adventures", "translated": "Aventuras de Electroman" },
+    { "key": "clubstep", "original": "Clubstep", "translated": "Clubstep" },
+    { "key": "electrodynamix", "original": "Electrodynamix", "translated": "Electrodynamix" },
+    { "key": "hexagon_force", "original": "Hexagon Force", "translated": "Fuerza hexagonal" },
+    { "key": "blast_processing", "original": "Blast Processing", "translated": "Procesamiento explosivo" },
+    { "key": "theory_of_everything_2", "original": "Theory of Everything 2", "translated": "La teoría del todo 2" },
+    { "key": "geometrical_dominator", "original": "Geometrical Dominator", "translated": "Dominador geométrico" },
+    { "key": "deadlocked", "original": "Deadlocked", "translated": "Sin salida" },
+    { "key": "fingerdash", "original": "Fingerdash", "translated": "Fingerdash" },
+    { "key": "dash", "original": "Dash", "translated": "Dash" }
+  ],
+  "famous": [
+    { "key": "bloodbath", "original": "Bloodbath", "translated": "Baño de sangre" },
+    { "key": "cataclysm", "original": "Cataclysm", "translated": "Cataclismo" },
+    { "key": "sonic_wave", "original": "Sonic Wave", "translated": "Onda sónica" },
+    { "key": "tidal_wave", "original": "Tidal Wave", "translated": "Ola gigante" },
+    { "key": "acheron", "original": "Acheron", "translated": "Aqueronte" }
+  ],
+  "notes": "Las entradas se aplicarán por identificador de nivel cuando se implemente el resolvedor. Los nombres de creadores y los identificadores no se traducen."
+}
