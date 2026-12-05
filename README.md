@@ -2,25 +2,37 @@
 
 Mod de Geode para ofrecer una localización configurable al español (España).
 
-> **Estado: integración inicial de UI (v0.3.0).** El motor carga los catálogos y ahora intercepta etiquetas bitmap de Cocos2d para sustituir coincidencias exactas. La clasificación contextual de cada pantalla y la traducción de interfaces de Geode siguen pendientes.
+> **Estado: v0.4.0 — integración contextual inicial.** El motor carga los catálogos, traduce las etiquetas de tres capas concretas y conecta el catálogo de niveles con las celdas de la lista.
 
-## Motor e integración de UI
+## Integración contextual de interfaz
 
-- Carga catálogos JSON desde los recursos del mod.
-- Traducción por clave, texto original y nombre de nivel.
-- Hook de `CCLabelBMFont::initWithString` para traducir etiquetas al crearse.
-- Hook de `CCLabelBMFont::setString` para traducir etiquetas al actualizarse.
-- Solo cambia cadenas exactas presentes en el catálogo; no traduce nombres desconocidos.
-- Si no existe coincidencia o la categoría está desactivada, conserva el texto original.
+- `MenuLayer::init`: aplica únicamente la categoría **Menú principal**.
+- `OptionsLayer::customSetup`: aplica únicamente la categoría **Ajustes**.
+- `EditorUI::init`: aplica únicamente la categoría **Editor**.
+- Cada hook recorre las etiquetas bitmap descendientes de su propia capa y consulta una única categoría.
+- Se ha eliminado el hook global de `CCLabelBMFont`, que mezclaba categorías y podía traducir etiquetas de pantallas no deseadas.
+- Los textos que no estén en el catálogo permanecen sin cambios.
 
-**Limitación actual:** Cocos2d no informa al hook de qué pantalla procede cada etiqueta. Por eso el motor comprueba las categorías de interfaz habilitadas, pero todavía no puede garantizar una separación contextual perfecta entre menú, ajustes, editor y otras pantallas. Los nombres de niveles se gestionarán mediante hooks específicos de sus capas, no mediante la traducción genérica de etiquetas.
+## Nombres de niveles
+
+- `LevelCell::loadFromLevel` conecta las celdas de niveles con el catálogo `resources/translations/levels.json`.
+- Se traduce una etiqueta únicamente si coincide exactamente con un nivel oficial o conocido del catálogo.
+- Los nombres de creadores y otros textos de la celda se conservan.
+- Los ajustes **Niveles oficiales** y **Niveles conocidos de la comunidad** se comprueban por separado.
+- El catálogo actual contiene los 22 niveles oficiales principales y cinco niveles conocidos de la comunidad. No es una traducción automática de todos los niveles publicados.
+
+## Spritesheets y fuentes
+
+Para los nombres de nivel que se muestran como etiquetas `CCLabelBMFont`, no hace falta editar el spritesheet: el nombre es texto renderizado por el juego y se sustituye desde el hook de `LevelCell`. Solo necesitaremos editar recursos gráficos si encontramos palabras que estén dibujadas directamente dentro de una imagen. Comfortaa sigue pendiente de integración.
 
 ## API C++
 
 ```cpp
 auto& tr = gdes::TranslationEngine::get();
-auto labelText = tr.translateUI("Play");
-auto levelName = tr.translateLevel("Bloodbath", gdes::Category::FamousLevels);
+auto menuText = tr.translateText("Play", gdes::Category::MainMenu);
+auto settingsText = tr.translateText("Music", gdes::Category::Settings);
+auto editorText = tr.translateText("Build", gdes::Category::Editor);
+auto levelName = tr.translateAnyLevel("Bloodbath");
 ```
 
 ## Compilar
@@ -38,11 +50,15 @@ Se necesita Geode CLI y el SDK correspondiente. Para Android también se requier
 - [x] Carga de catálogos JSON.
 - [x] Motor por claves y texto original.
 - [x] Catálogo inicial de niveles oficiales y conocidos.
-- [x] Hook de creación y actualización de etiquetas bitmap.
-- [ ] Hooks contextuales por pantalla.
-- [ ] Hooks específicos para nombres de niveles.
+- [x] Hook contextual del menú principal.
+- [x] Hook contextual de ajustes.
+- [x] Hook contextual del editor.
+- [x] Hook de nombres conocidos en `LevelCell::loadFromLevel`.
+- [x] Eliminado el hook global que mezclaba categorías.
+- [ ] Hooks para logros, mensajes y pantallas adicionales.
 - [ ] Traducción de interfaces internas de Geode.
 - [ ] Integración de Comfortaa y glifos españoles.
+- [ ] Ampliar el catálogo de niveles conocidos.
 - [ ] Compilación y pruebas en Windows y Android.
 
 El mod no modifica los datos ni la jugabilidad de los niveles.
