@@ -48,7 +48,7 @@ bool TranslationEngine::loadInterfaceCatalog() {
     auto path = Mod::get()->getResourcesDir() / "translations/es-ES.json";
     auto fileResult = file::readString(path);
     if (!fileResult) {
-        log::warn("No se pudo leer es-ES.json: {}", fileResult.unwrapErr());
+        log::warn("No se pudo leer es-ES.json desde los recursos del mod.");
         return false;
     }
     auto parsed = matjson::parse(fileResult.unwrap());
@@ -80,7 +80,7 @@ bool TranslationEngine::loadLevelCatalog() {
     auto path = Mod::get()->getResourcesDir() / "translations/levels.json";
     auto fileResult = file::readString(path);
     if (!fileResult) {
-        log::warn("No se pudo leer levels.json: {}", fileResult.unwrapErr());
+        log::warn("No se pudo leer levels.json desde los recursos del mod.");
         return false;
     }
     auto parsed = matjson::parse(fileResult.unwrap());
