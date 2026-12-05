@@ -1,0 +1,29 @@
+{
+  "locale": "es-ES",
+  "language": "Español (España)",
+  "strings": {
+    "play": "Jugar",
+    "editor": "Editor",
+    "create": "Crear",
+    "search": "Buscar",
+    "saved_levels": "Niveles guardados",
+    "online_levels": "Niveles en línea",
+    " gauntlets": "Guanteletes",
+    "quests": "Misiones",
+    "daily": "Diario",
+    "weekly": "Semanal",
+    "settings": "Ajustes",
+    "back": "Volver",
+    "done": "Hecho",
+    "cancel": "Cancelar",
+    "yes": "Sí",
+    "no": "No",
+    "loading": "Cargando…",
+    "download": "Descargar",
+    "delete": "Eliminar",
+    "practice_mode": "Modo práctica",
+    "normal_mode": "Modo normal",
+    "level_complete": "¡Nivel completado!",
+    "new_best": "¡Nuevo récord!"
+  }
+}
