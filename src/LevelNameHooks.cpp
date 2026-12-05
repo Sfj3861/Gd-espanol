@@ -7,14 +7,15 @@
 using namespace geode::prelude;
 
 namespace {
-void translateKnownLevelLabels(CCNode* node) {
-    if (!node) return;
+void translateLevelTitle(CCNode* node, std::string const& originalName,
+        std::string const& translatedName) {
+    if (!node || originalName.empty() || translatedName == originalName) return;
 
     if (auto label = typeinfo_cast<CCLabelBMFont*>(node)) {
         auto source = label->getString();
-        if (source) {
-            auto translated = gdes::TranslationEngine::get().translateAnyLevel(source);
-            if (translated != source) label->setString(translated.c_str());
+        if (source && originalName == source) {
+            label->setString(translatedName.c_str());
+            return;
         }
     }
 
@@ -23,7 +24,7 @@ void translateKnownLevelLabels(CCNode* node) {
 
     CCObject* object = nullptr;
     CCARRAY_FOREACH(children, object) {
-        translateKnownLevelLabels(static_cast<CCNode*>(object));
+        translateLevelTitle(static_cast<CCNode*>(object), originalName, translatedName);
     }
 }
 }
@@ -33,25 +34,27 @@ void translateKnownLevelLabels(CCNode* node) {
 class $modify(GDES_OfficialLevelNameTranslation, LevelPage) {
     bool init(GJGameLevel* level) {
         if (!LevelPage::init(level)) return false;
-
-        if (m_nameLabel) {
-            auto source = m_nameLabel->getString();
-            if (source) {
-                auto translated = gdes::TranslationEngine::get().translateLevel(
-                    source, gdes::Category::OfficialLevels
-                );
-                if (translated != source) m_nameLabel->setString(translated.c_str());
-            }
+        if (level && m_nameLabel) {
+            auto translated = gdes::TranslationEngine::get().translateLevel(
+                level->m_levelName, gdes::Category::OfficialLevels
+            );
+            if (translated != level->m_levelName)
+                m_nameLabel->setString(translated.c_str());
         }
         return true;
     }
 };
 
-// LevelCell se usa en listas de niveles. Solo se modifican etiquetas cuyo texto
-// coincide exactamente con una entrada oficial o conocida del catálogo.
+// LevelCell se usa en listas. Solo se reemplaza la etiqueta que coincide con
+// el nombre del propio nivel, nunca el nombre del creador u otros textos.
 class $modify(GDES_LevelNameTranslation, LevelCell) {
     void loadFromLevel(GJGameLevel* level) {
         LevelCell::loadFromLevel(level);
-        translateKnownLevelLabels(this);
+        if (!level) return;
+
+        auto translated = gdes::TranslationEngine::get().translateAnyLevel(
+            level->m_levelName
+        );
+        translateLevelTitle(this, level->m_levelName, translated);
     }
 };
