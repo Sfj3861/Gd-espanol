@@ -1,8 +1,13 @@
 #include <Geode/Geode.hpp>
+#include "TranslationEngine.hpp"
 
 using namespace geode::prelude;
 
 $on_mod(Loaded) {
-    log::info("Geometry Dash Español v0.1.0 cargado.");
-    log::info("La infraestructura de traducción está en preparación.");
+    auto& engine = gdes::TranslationEngine::get();
+    if (engine.load()) {
+        log::info("Geometry Dash Español: motor de traduccion inicializado.");
+    } else {
+        log::warn("Geometry Dash Español: no se pudo cargar ningun catalogo.");
+    }
 }
