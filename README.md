@@ -1,52 +1,46 @@
 # Geometry Dash Español
 
-Mod de Geode para ofrecer una localización configurable al español (España) de Geometry Dash y de partes compatibles de Geode.
+Mod de Geode para ofrecer una localización configurable al español (España).
 
-> **Estado: prototipo inicial (v0.1.0).** Esta primera estructura prepara el proyecto, los ajustes y los archivos de traducción. Todavía no intercepta ni reemplaza textos del juego: esa integración se implementará y probará por pantallas en siguientes versiones.
+> **Estado: motor de traducción inicial (v0.2.0).** El proyecto carga catálogos JSON, aplica los ajustes de categoría y expone funciones para traducir cadenas y nombres de niveles. La conexión con las etiquetas y pantallas reales del juego todavía debe añadirse mediante hooks específicos.
 
-## Objetivos
+## Motor de traducción
 
-- Traducción opcional y configurable de la interfaz de Geometry Dash.
-- Categorías independientes para menús, ajustes, editor, logros y mensajes.
-- Opciones separadas para niveles oficiales, niveles famosos y niveles de la comunidad.
-- Compatibilidad con traducciones individuales por nivel.
-- Fuente Comfortaa para los textos localizados, manteniendo intacto el logotipo «Geometry Dash».
-- Compatibilidad objetivo con Geometry Dash 2.2091 y Geode 6.1.0, para Windows y Android.
+- Carga los catálogos de interfaz y niveles desde los recursos empaquetados.
+- Traducción por clave y por texto original.
+- Traducción de niveles oficiales y conocidos por nombre.
+- Interruptores independientes para cada categoría.
+- Si una categoría está desactivada o no hay coincidencia, conserva el texto original.
+- Los catálogos se cargan al iniciar el mod y pueden recargarse durante la sesión.
 
-## Estructura
+## API C++
 
-- `src/`: punto de entrada y lógica C++.
-- `resources/translations/es-ES.json`: primeras cadenas de interfaz.
-- `resources/translations/levels.json`: catálogo inicial de niveles.
-- `mod.json`: metadatos y ajustes visibles en Geode.
+Incluye src/TranslationEngine.hpp y utiliza, por ejemplo:
+
+```cpp
+auto& tr = gdes::TranslationEngine::get();
+auto button = tr.translateText("Play", gdes::Category::MainMenu);
+auto level = tr.translateLevel("Bloodbath", gdes::Category::FamousLevels);
+```
 
 ## Compilar
-
-Con Geode CLI y el SDK correspondiente instalados:
 
 ```sh
 geode build
 geode build -p android64
 ```
 
-Para Android también se necesita el Android NDK y las dependencias de SDK de Geode. Consulta la [guía oficial de creación y compilación](https://github.com/geode-sdk/docs/blob/main/getting-started/create-mod.md).
+Se necesita Geode CLI y el SDK correspondiente. Para Android también se requiere Android NDK.
 
-## Fuentes
+## Estado
 
-Comfortaa se añadirá como recurso TTF cuando se incorpore el archivo de fuente con su licencia y atribución correspondientes. Geode puede convertir fuentes TTF/OTF en fuentes bitmap; el charset deberá incluir los caracteres españoles (áéíóúüñÁÉÍÓÚÜÑ).
+- [x] Estructura inicial y ajustes.
+- [x] Carga de catálogos JSON.
+- [x] Motor por claves y texto original.
+- [x] Resolución de nombres de niveles oficiales y conocidos.
+- [ ] Hooks para conectar el motor con las etiquetas reales de Geometry Dash.
+- [ ] Traducción de interfaces de Geode.
+- [ ] Integración de Comfortaa y glifos españoles.
+- [ ] Compilación y pruebas en Windows y Android.
 
-## Traducciones de niveles
-
-Cada entrada conserva el nombre original y su traducción. La traducción se aplicará solo si la categoría correspondiente está activada y existe una entrada compatible. Los identificadores, nombres de usuario y créditos de creadores no se modificarán.
-
-## Estado de desarrollo
-
-1. [x] Estructura inicial del repositorio.
-2. [x] Ajustes configurables declarados en Geode.
-3. [x] Catálogos iniciales de interfaz y niveles.
-4. [ ] Integración real de traducciones en las pantallas.
-5. [ ] Incorporar Comfortaa y comprobar glifos españoles.
-6. [ ] Traducción de Geode y compatibilidad con mods externos.
-7. [ ] Compilación y pruebas en Windows y Android.
-
-Las traducciones de niveles de la comunidad se ampliarán progresivamente. No se modifican los archivos originales de los niveles ni su jugabilidad.
+El motor no modifica los datos ni la jugabilidad de los niveles.
